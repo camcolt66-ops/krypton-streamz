@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>KRYPTON STREAMZ | Downloads</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#fff;font-family:Arial,sans-serif}
+header{background:#101827;border-bottom:1px solid #24334b;padding:22px 6%}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:#22c8ff}
+.hero{text-align:center;padding:65px 20px 40px}
+.hero h1{font-size:42px;margin:0 0 12px}
+.hero h1 span{color:#22c8ff}
+.hero p{color:#aab8ca;font-size:16px}
+.search{max-width:600px;margin:28px auto 0}
+input{width:100%;padding:17px;border:1px solid #334760;border-radius:10px;background:#111e30;color:white;font-size:16px;outline:none}
+input:focus{border-color:#22c8ff}
+main{max-width:1100px;margin:auto;padding:15px 20px 65px}
+.categories{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0 35px}
+.categories button{background:#142238;border:1px solid #30435e;color:#dce9f7;padding:11px 20px;border-radius:8px;cursor:pointer;font-weight:bold}
+.categories button.active,.categories button:hover{background:#087db5;border-color:#22c8ff;color:white}
+.section-title{font-size:23px;margin-bottom:20px}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}
+.file{background:#111d2e;border:1px solid #263c58;border-radius:13px;padding:22px;transition:.2s}
+.file:hover{border-color:#22c8ff;transform:translateY(-3px)}
+.file-icon{font-size:35px;margin-bottom:15px}
+.file h3{margin:0 0 9px;font-size:19px}
+.file p{color:#9eafc3;font-size:14px;line-height:1.5;min-height:40px}
+.meta{color:#71869f;font-size:12px;margin:15px 0}
+.download{display:block;text-align:center;text-decoration:none;background:#078ac5;color:white;padding:13px;border-radius:8px;font-weight:bold}
+.download.disabled{background:#34445a;color:#aab8ca;pointer-events:none}
+.empty{text-align:center;color:#aab8ca;padding:40px;grid-column:1/-1}
+footer{text-align:center;border-top:1px solid #24334b;padding:28px;color:#71869f;font-size:13px}
+footer strong{color:#22c8ff}
+@media(max-width:500px){.hero h1{font-size:32px}.logo{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">⚡ KRYPTON <span>STREAMZ</span></div>
+</header>
+
+<section class="hero">
+<h1>YOUR FILES. <span>YOUR DOWNLOADS.</span></h1>
+<p>Welcome to the official Krypton Streamz download center.</p>
+<div class="search">
+<input id="search" type="search" placeholder="Search files..." aria-label="Search files">
+</div>
+</section>
+
+<main>
+<div class="categories">
+<button class="active" data-category="All">ALL FILES</button>
+<button data-category="Apps">ANDROID APPS</button>
+<button data-category="Videos">VIDEOS</button>
+<button data-category="Updates">UPDATES</button>
+<button data-category="Other">OTHER FILES</button>
+</div>
+
+<h2 class="section-title">Available Downloads</h2>
+<div class="files" id="files"></div>
+</main>
+
+<footer>
+<strong>KRYPTON STREAMZ</strong><br><br>
+Your download destination.<br>
+© 2026 Krypton Streamz
+</footer>
+
+<script>
+// ADD YOUR FILES HERE.
+// Paste the public GitHub Release download URL
+// into the url field for each file.
+
+const downloads = [
+{
+name:"ACE TV APK",
+category:"Apps",
+description:"Android application download.",
+size:"APK FILE",
+url:""
+},
+{
+name:"ACE TV INTRO",
+category:"Videos",
+description:"ACE TV introduction video.",
+size:"MP4 VIDEO",
+url:""
+}
+];
+
+let selected="All";
+
+function showFiles(){
+const search=document.getElementById("search").value.toLowerCase();
+const area=document.getElementById("files");
+const results=downloads.filter(file=>
+(selected==="All"||file.category===selected)&&
+(file.name+" "+file.description).toLowerCase().includes(search)
+);
+
+area.innerHTML="";
+
+if(!results.length){
+area.innerHTML='<div class="empty">No files found. Check back soon!</div>';
+return;
+}
+
+results.forEach(file=>{
+const card=document.createElement("article");
+card.className="file";
+
+const icon=file.category==="Apps"?"📱":
+file.category==="Videos"?"🎬":
+file.category==="Updates"?"🔄":"📁";
+
+const heading=document.createElement("h3");
+heading.textContent=file.name;
+
+const description=document.createElement("p");
+description.textContent=file.description;
+
+const image=document.createElement("div");
+image.className="file-icon";
+image.textContent=icon;
+
+const meta=document.createElement("div");
+meta.className="meta";
+meta.textContent=file.size+" • "+file.category;
+
+const link=document.createElement("a");
+link.className="download"+(file.url?"":" disabled");
+link.textContent=file.url?"⬇ DOWNLOAD FILE":"COMING SOON";
+link.href=file.url||"#";
+if(file.url){
+link.target="_blank";
+link.rel="noopener noreferrer";
+}
+
+card.append(image,heading,description,meta,link);
+area.appendChild(card);
+});
+}
+
+document.querySelectorAll(".categories button").forEach(button=>{
+button.addEventListener("click",()=>{
+selected=button.dataset.category;
+document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+showFiles();
+});
+});
+
+document.getElementById("search").addEventListener("input",showFiles);
+showFiles();
+</script>
+</body>
+</html>
