@@ -1,47 +1,133 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d18">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Krypton Streamz APK Center</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif}
-header{padding:24px 6%;background:#101827;border-bottom:1px solid #263b55}
-.logo{font-size:26px;font-weight:900;letter-spacing:2px}
-.logo span,h1 span{color:#20c8ff}
-.hero{text-align:center;padding:65px 20px 40px}
-.hero h1{font-size:40px}
-.hero p{color:#aab8ca}
-.search{width:min(600px,100%);margin:30px auto}
-input{width:100%;padding:17px;border-radius:10px;background:#142238;border:1px solid #334760;color:white;font-size:16px}
-main{max-width:1100px;margin:auto;padding:20px}
-h2{margin-bottom:25px}
-.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.card{background:#111e30;border:1px solid #29405c;border-radius:14px;padding:24px}
-.icon{font-size:42px}
-.card h3{font-size:22px}
-.card p{color:#aab8ca;line-height:1.5}
-.meta{font-size:13px;color:#7e96b1;margin:18px 0}
-.download{display:block;text-align:center;text-decoration:none;background:#078ac5;color:white;padding:15px;border-radius:9px;font-weight:bold}
-.download:hover{background:#00a8ef}
-footer{text-align:center;color:#8294aa;padding:35px;border-top:1px solid #263b55;margin-top:70px}
-footer strong{color:#20c8ff}
-.empty{color:#aab8ca;padding:30px}
-@media(max-width:500px){.hero h1{font-size:30px}}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #080d18;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 25px 6%;
+  background: #101827;
+  border-bottom: 1px solid #263b55;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+header span, h1 span { color: #20c8ff; }
+
+.hero {
+  text-align: center;
+  padding: 65px 20px 40px;
+}
+
+.hero h1 { font-size: 40px; }
+
+.hero p { color: #aab8ca; font-size: 18px; }
+
+.search {
+  width: min(600px, 100%);
+  margin: 30px auto;
+}
+
+input {
+  width: 100%;
+  padding: 17px;
+  border-radius: 10px;
+  background: #142238;
+  border: 1px solid #334760;
+  color: white;
+  font-size: 17px;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+h2 { margin-bottom: 25px; }
+
+.apps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #111e30;
+  border: 1px solid #29405c;
+  border-radius: 14px;
+  padding: 25px;
+}
+
+.icon {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.card h3 { font-size: 22px; }
+
+.card p { color: #aab8ca; line-height: 1.5; }
+
+.info {
+  color: #20c8ff;
+  margin: 18px 0;
+}
+
+.download {
+  display: block;
+  text-align: center;
+  background: #08a9e8;
+  color: white;
+  padding: 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.download:hover { background: #087dbb; }
+
+footer {
+  text-align: center;
+  padding: 45px 15px;
+  margin-top: 60px;
+  background: #101827;
+  color: #aab8ca;
+}
+
+footer strong { color: #20c8ff; }
+
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">⚡ KRYPTON <span>STREAMZ</span></div>
+⚡ KRYPTON <span>STREAMZ</span>
 </header>
 
 <section class="hero">
 <h1>APK <span>DOWNLOAD CENTER</span></h1>
 <p>Find and download your favorite Android applications.</p>
+
 <div class="search">
-<input id="search" placeholder="Search Android apps..." type="search">
+<input
+  type="text"
+  id="search"
+  placeholder="Search Android apps..."
+  oninput="displayApps()">
 </div>
 </section>
 
@@ -57,60 +143,55 @@ Android APK Download Center<br>
 </footer>
 
 <script>
-const apps=[
+const apps = [
 {
-name:"ACE TV APK",
-description:"Download the latest ACE TV Android application.",
-version:"1.0.0",
-size:"85.62 MB",
-url:"https://github.com/camcolt66-ops/krypton-streamz/releases/download/v1.0.0/KRYPTON.apk"
-
+  name: "ACE TV APK",
+  description: "Download the latest ACE TV Android application.",
+  version: "1.0.0",
+  size: "85.62 MB",
+  url: "https://github.com/camcolt66-ops/krypton-streamz/releases/download/v1.0.0/KRYPTON.apk"
 },
 {
-name:"Krypton XCIPTV",
-description:"Download Krypton XCIPTV Android application.",
-version:"1.0.0",
-size:"100.64 MB",
-url:"https://github.com/camcolt66-ops/krypton-streamz/releases/download/v1.0.0/Kryptonxciptv.apk"
+  name: "Krypton XCIPTV",
+  description: "Download Krypton XCIPTV Android application.",
+  version: "1.0.0",
+  size: "100.64 MB",
+  url: "https://github.com/camcolt66-ops/krypton-streamz/releases/download/v1.0.0/Kryptonxciptv.apk"
 }
 ];
 
-];
+function displayApps() {
+  const term = document.getElementById("search").value.toLowerCase();
+  const area = document.getElementById("apps");
 
-function displayApps(){
-const term=document.getElementById("search").value.toLowerCase();
-const area=document.getElementById("apps");
-area.innerHTML="";
-const filtered=apps.filter(a=>
-(a.name+" "+a.description).toLowerCase().includes(term)
-);
-if(!filtered.length){
-area.innerHTML='<div class="empty">No apps found.</div>';
-return;
+  const filtered = apps.filter(app =>
+    (app.name + " " + app.description).toLowerCase().includes(term)
+  );
+
+  if (!filtered.length) {
+    area.innerHTML = "<p>No apps found.</p>";
+    return;
+  }
+
+  area.innerHTML = filtered.map(app => `
+    <div class="card">
+      <div class="icon">📱</div>
+      <h3>${app.name}</h3>
+      <p>${app.description}</p>
+      <div class="info">
+        Version: ${app.version}<br>
+        Size: ${app.size}
+      </div>
+      <a class="download" href="${app.url}">
+        DOWNLOAD APK
+      </a>
+    </div>
+  `).join("");
 }
-filtered.forEach(app=>{
-const card=document.createElement("div");
-card.className="card";
-const icon=document.createElement("div");
-icon.className="icon";
-icon.textContent="📱";
-const name=document.createElement("h3");
-name.textContent=app.name;
-const desc=document.createElement("p");
-desc.textContent=app.description;
-const meta=document.createElement("div");
-meta.className="meta";
-meta.textContent="VERSION "+app.version+" • "+app.size;
-const link=document.createElement("a");
-link.className="download";
-link.textContent="⬇ DOWNLOAD APK";
-link.href=app.url;
-card.append(icon,name,desc,meta,link);
-area.appendChild(card);
-});
-}
-document.getElementById("search").addEventListener("input",displayApps);
+
 displayApps();
 </script>
+
 </body>
 </html>
+
