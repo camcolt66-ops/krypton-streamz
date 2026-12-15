@@ -11,133 +11,199 @@
 
 body {
   margin: 0;
-  background: #080d18;
   color: white;
   font-family: Arial, sans-serif;
+  background: #020611 url("lightning-bg.png") center center / cover fixed no-repeat;
 }
 
 header {
-  padding: 25px 6%;
-  background: #101827;
-  border-bottom: 1px solid #263b55;
-  font-size: 26px;
+  padding: 20px 5%;
+  background: rgba(0,0,0,.82);
+  border-bottom: 3px solid #00aaff;
+  box-shadow: 0 0 22px #008cff;
+  font-size: clamp(25px,4vw,43px);
   font-weight: 900;
+  font-style: italic;
   letter-spacing: 2px;
+  text-shadow: 0 0 15px #008cff;
 }
 
-header span, h1 span { color: #20c8ff; }
+.blue { color: #00baff; }
 
 .hero {
   text-align: center;
-  padding: 65px 20px 40px;
+  padding: 42px 20px 25px;
 }
 
-.hero h1 { font-size: 40px; }
-.hero p { color: #aab8ca; font-size: 18px; }
+.hero h1 {
+  font-size: clamp(30px,5vw,55px);
+  font-style: italic;
+  margin: 0 0 12px;
+  text-shadow: 0 0 18px #008cff;
+}
+
+.hero p { font-size: 18px; }
 
 .search {
-  width: min(600px, 100%);
-  margin: 30px auto;
+  max-width: 760px;
+  margin: 28px auto;
 }
 
 input {
   width: 100%;
-  padding: 17px;
-  border-radius: 10px;
-  background: #142238;
-  border: 1px solid #334760;
+  padding: 17px 22px;
+  border-radius: 16px;
+  background: rgba(0,5,15,.95);
+  border: 2px solid #00baff;
+  box-shadow: 0 0 18px #008cff;
   color: white;
-  font-size: 17px;
+  font-size: 19px;
 }
+
+input::placeholder { color: #cbd9e8; }
 
 main {
-  max-width: 1100px;
+  max-width: 1550px;
   margin: auto;
-  padding: 20px;
+  padding: 15px 25px 45px;
 }
 
-h2 { margin-bottom: 25px; }
+.section-title {
+  text-align: center;
+  font-size: clamp(23px,3vw,32px);
+  font-weight: 900;
+  font-style: italic;
+  margin: 15px 0 30px;
+  text-shadow: 0 0 14px #008cff;
+}
 
 .apps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(4,minmax(0,1fr));
   gap: 20px;
 }
 
 .card {
-  background: #111e30;
-  border: 1px solid #29405c;
-  border-radius: 14px;
-  padding: 25px;
+  background: rgba(0,5,15,.94);
+  border: 2px solid #00baff;
+  border-radius: 23px;
+  padding: 22px 17px;
+  text-align: center;
+  box-shadow: 0 0 15px #008cff, inset 0 0 18px rgba(0,120,255,.13);
+  display: flex;
+  flex-direction: column;
 }
 
-.icon {
-  font-size: 42px;
-  margin-bottom: 15px;
+.app-icon {
+  width: 135px;
+  height: 120px;
+  margin: 0 auto 10px;
+  border: 2px solid #00baff;
+  border-radius: 20px;
+  background: linear-gradient(145deg,#06152c,#000);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 25px;
+  line-height: 1.15;
+  font-weight: 900;
+  text-shadow: 0 0 12px #008cff;
+  box-shadow: 0 0 15px #007bff;
 }
 
-.card h3 { font-size: 22px; }
-.card p { color: #aab8ca; line-height: 1.5; }
+.card h3 {
+  font-size: 23px;
+  margin: 8px 0;
+}
+
+.card p {
+  color: #e2eaf5;
+  line-height: 1.5;
+  min-height: 55px;
+}
 
 .info {
-  color: #20c8ff;
-  margin: 18px 0;
+  text-align: left;
+  margin: 10px auto 22px;
+  line-height: 1.8;
+  font-size: 16px;
 }
+
+.info strong { color: #00dcff; }
 
 .download {
   display: block;
-  text-align: center;
-  background: #08a9e8;
+  margin-top: auto;
+  padding: 15px 8px;
+  border-radius: 12px;
+  background: linear-gradient(#00cfff,#0065df 55%,#003b9b);
+  border: 1px solid #00d9ff;
   color: white;
-  padding: 14px;
-  border-radius: 8px;
+  font-size: 19px;
+  font-weight: 900;
   text-decoration: none;
-  font-weight: bold;
+  box-shadow: 0 0 15px #007bff;
 }
 
-.download:hover { background: #087dbb; }
+.download:hover {
+  filter: brightness(1.3);
+  box-shadow: 0 0 25px #00baff;
+}
 
 footer {
   text-align: center;
-  padding: 45px 15px;
-  margin-top: 60px;
-  background: #101827;
-  color: #aab8ca;
+  padding: 30px 15px;
+  background: rgba(0,0,0,.88);
+  border-top: 3px solid #00aaff;
+  box-shadow: 0 0 20px #008cff;
+  font-size: 17px;
 }
 
-footer strong { color: #20c8ff; }
+footer strong {
+  font-size: 29px;
+  font-style: italic;
+  text-shadow: 0 0 13px #008cff;
+}
 
+@media(max-width:950px) {
+  .apps { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+@media(max-width:560px) {
+  .apps { grid-template-columns: 1fr; }
+  .card { max-width: 420px; width: 100%; margin: auto; }
+  main { padding: 12px; }
+}
 </style>
 </head>
 
 <body>
 
-<header>
-⚡ KRYPTON <span>STREAMZ</span>
-</header>
+<header>⚡ KRYPTON <span class="blue">STREAMZ</span></header>
 
 <section class="hero">
-<h1>APK <span>DOWNLOAD CENTER</span></h1>
-<p>Find and download your favorite Android applications.</p>
+  <h1>APK <span class="blue">DOWNLOAD CENTER</span></h1>
+  <p>Find and download your favorite Android applications.</p>
 
-<div class="search">
-<input
-  type="text"
-  id="search"
-  placeholder="Search Android apps..."
-  oninput="displayApps()">
-</div>
+  <div class="search">
+    <input id="search" type="text"
+      placeholder="Search Android apps..."
+      oninput="displayApps()">
+  </div>
 </section>
 
 <main>
-<h2>Available Android Apps</h2>
-<div class="apps" id="apps"></div>
+  <div class="section-title">⚡ AVAILABLE ANDROID APPS ⚡</div>
+  <div class="apps" id="apps"></div>
 </main>
 
 <footer>
-<strong>KRYPTON STREAMZ</strong><br><br>
-Android APK Download Center<br>
-© 2026 Krypton Streamz
+  <strong>KRYPTON <span class="blue">STREAMZ</span></strong>
+  <br><br>
+  Android APK Download Center
+  <br>
+  © 2026 Krypton Streamz
 </footer>
 
 <script>
@@ -147,6 +213,7 @@ const apps = [
   description: "Download the latest VIP Smarters Android application.",
   version: "1.0.0",
   size: "85.62 MB",
+  icon: "VIP<br>SMARTERS",
   url: "https://github.com/camcolt66-ops/krypton-streamz/releases/download/v1.0.0/KRYPTON.apk"
 },
 {
@@ -154,6 +221,7 @@ const apps = [
   description: "Download Krypton XCIPTV Android application.",
   version: "1.0.0",
   size: "100.64 MB",
+  icon: "KRYPTON<br>XCIPTV",
   url: "https://github.com/camcolt66-ops/krypton-streamz/releases/download/v1.0.0/Kryptonxciptv.apk"
 },
 {
@@ -161,6 +229,7 @@ const apps = [
   description: "Download the latest Ace TV Smarters Android application.",
   version: "1.0.0",
   size: "Unknown",
+  icon: "ACE TV<br>SMARTERS",
   url: "https://github.com/camcolt66-ops/krypton-streamz/releases/download/v1.0.0/AceTV.1.apk"
 },
 {
@@ -168,6 +237,7 @@ const apps = [
   description: "Download Private Internet Access VPN for Android.",
   version: "Official",
   size: "Official download",
+  icon: "PIA VPN",
   url: "https://www.privateinternetaccess.com/download"
 }
 ];
@@ -187,15 +257,15 @@ function displayApps() {
 
   area.innerHTML = filtered.map(app => `
     <div class="card">
-      <div class="icon">📱</div>
+      <div class="app-icon">${app.icon}</div>
       <h3>${app.name}</h3>
       <p>${app.description}</p>
       <div class="info">
-        Version: ${app.version}<br>
-        Size: ${app.size}
+        <strong>Version:</strong> ${app.version}<br>
+        <strong>Size:</strong> ${app.size}
       </div>
       <a class="download" href="${app.url}" target="_blank" rel="noopener">
-        DOWNLOAD
+        ⬇ DOWNLOAD
       </a>
     </div>
   `).join("");
